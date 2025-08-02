@@ -1,0 +1,47 @@
+.general-info-box {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	border: 1px solid black;
+	margin: 10px;
+	padding: 10px;
+
+}
+
+.details {
+	border: 1px solid red;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	padding: 10px;
+}
+
+.buttons-box {
+	border: 1px solid blue;
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 10px;
+}
+
+.buttons-box button {
+	width: 10%;
+}
+
+.details-box-util {
+	display: flex;
+	flex-direction: column;
+	margin: 10px;
+	padding: 10px;
+	border: 1px solid black;
+}
+
+h5 {
+	border-bottom: 2px solid black;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+}
+
+

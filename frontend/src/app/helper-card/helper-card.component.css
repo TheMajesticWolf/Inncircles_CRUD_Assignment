@@ -1,0 +1,32 @@
+.helper-card {
+	/* background-color: beige; */
+	border: 1px solid beige;
+
+	display: flex;
+	flex-direction: row;
+
+	justify-content: space-between;
+
+	padding: 5px;
+	margin: 20px 10px;
+
+	border-radius: 5px;
+
+	cursor: pointer;
+}
+
+.photo-box {
+	align-content: center;
+}
+
+.photo-box img {
+  border-radius: 50%;
+  border: 2px solid black; /* optional border */
+  object-fit: cover; /* ensures image fills the shape */
+  padding: 5px;
+}
+
+
+.helper-card:hover {
+	background-color: rgb(177, 234, 253);
+}
