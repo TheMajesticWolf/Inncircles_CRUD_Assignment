@@ -35,7 +35,7 @@
 	
 				@for (child of services[index].children; track $index) {
 				<div class="menu-item">
-					<button>{{child}}</button>
+					<button [routerLink]="child.path" >{{child.label}}</button>
 				</div>
 				}
 	
