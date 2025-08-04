@@ -1,12 +1,12 @@
-<div class="helper-card">
+<div class="helper-card" (click)="emitSelectEvent()" [class.selected]="isSelectedHelper">
 
 	<div class="photo-box">
 		<img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg" alt="Logo" width="50px" height="50px">
 	</div>
 
 	<div class="info-box">
-		<h5>Helper 1</h5>
-		<span>Designation 1</span>
+		<h5>{{helper.fullName}}</h5>
+		<span>{{helper.typeOfService}}</span>
 	</div>
 
 	<div class="household-num-box">

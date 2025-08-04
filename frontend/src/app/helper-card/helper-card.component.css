@@ -30,3 +30,7 @@
 .helper-card:hover {
 	background-color: rgb(177, 234, 253);
 }
+
+.helper-card.selected {
+	background-color: rgb(0, 200, 255);
+}

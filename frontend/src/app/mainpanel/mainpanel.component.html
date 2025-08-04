@@ -23,7 +23,13 @@
 
 		<div class="add-helepr-box">
 			<button>Download</button>
-			<button>Add Helper</button>
+
+			@if(!addingHelepr) {
+				<button (click)="startAdd()">Add Helper</button>
+			}
+			@else {
+				<button (click)="stopAdd()">Cancel Add</button>
+			}
 		</div>
 
 	</div>
@@ -32,30 +38,27 @@
 
 		<div class="helpers-list-box">
 			<!-- This is helpers list box -->
+			<!-- <app-helper-card></app-helper-card>
 			<app-helper-card></app-helper-card>
 			<app-helper-card></app-helper-card>
 			<app-helper-card></app-helper-card>
 			<app-helper-card></app-helper-card>
 			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
-			<app-helper-card></app-helper-card>
+			-->
+	
+			@for (helper of helpers; track helpers; let index = $index; let even = $even; let odd = $odd) {
+				<app-helper-card [helper]="helper" (helperSelectEmit)="onHelperSelect($event)" [isSelectedHelper]="selectedHelper.id === helper.id"></app-helper-card>
+			}
 		</div>
 
 		<div class="helper-detailed-box">
 			<!-- This is helpers detailed view box -->
-			<app-helper-detailed-view></app-helper-detailed-view>
+			@if(!addingHelepr) {
+				<app-helper-detailed-view [helper]="selectedHelper"></app-helper-detailed-view>
+			}
+			@else {
+				<app-helper-add-form></app-helper-add-form>
+			}
 		</div>
 
 	</div>
