@@ -45,7 +45,7 @@
 		<div class="main-box">
 			<div class="helpers-list-box">
 				@for (helper of filteredHelpers; track helpers; let index = $index; let even = $even; let odd = $odd) {
-					<app-helper-card [helper]="helper" (helperSelectEmit)="onHelperSelect($event)" [isSelectedHelper]="selectedHelper.id === helper.id"></app-helper-card>
+					<app-helper-card [helper]="helper" (helperSelectEmit)="onHelperSelect($event)" [isSelectedHelper]="selectedHelper.empCode === helper.empCode"></app-helper-card>
 				}
 			</div>
 	

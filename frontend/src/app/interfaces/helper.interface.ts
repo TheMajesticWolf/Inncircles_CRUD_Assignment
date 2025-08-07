@@ -32,10 +32,12 @@ export interface KYCDetails {
 
 export interface Helper {
 
-	id?: string
+	_id?: string
 	createdAt?: string
 	updatedAt?: string
 
+	identificationCard: string
+	empCode?: string
 	photoUrl: string
 	typeOfService: TypeOfService
 	organisationName: string
