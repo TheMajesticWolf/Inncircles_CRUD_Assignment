@@ -51,7 +51,7 @@ export class HelperAddFormComponent implements OnInit {
 				vehicleNumber:			[""],
 				kycDetails:				this.formBuilder.group({
 					documentType:		[DocumentType.Aadhaar],
-					document:			["", Validators.required]
+					document:			[""]
 				}),
 
 			}),
@@ -75,6 +75,8 @@ export class HelperAddFormComponent implements OnInit {
 
 	onSubmit() {
 
+		console.log(this.helperAddForm)
+
 		this.helperAddForm.markAllAsTouched()
 
 		for(let child of Object.keys(this.helperAddForm.controls)) {
@@ -84,16 +86,14 @@ export class HelperAddFormComponent implements OnInit {
 			}
 		}
 
+		const step0 = this.helperAddForm.get("step_0") as FormGroup;
+		const step1 = this.helperAddForm.get("step_1") as FormGroup;
 
-		
-
-
-		if((this.helperAddForm.pristine && !this.helperAddForm.touched) || (this.helperAddForm.touched && this.helperAddForm.invalid)) {
-			console.log("here 11111")
-			alert("Fill correct information")
-			this.helperAddForm.markAllAsTouched()
-			return
+		if (step0.invalid || step1.invalid) {
+			alert("Fill correct information");
+			return;
 		}
+
 
 		console.log(this.helperAddForm.value)
 		// console.log(this.helperAddForm.controls["languages"] as FormArray)
@@ -139,8 +139,9 @@ export class HelperAddFormComponent implements OnInit {
 	}
 
 	get languages() {
-		// console.log(this.helperAddForm.controls["languages"] as FormArray)
-		return this.helperAddForm.controls["languages"] as FormArray
+		// console.log("HErehbadaj")
+		// console.log(this.helperAddForm.controls["step_0"].get("languages") as FormArray)
+		return this.helperAddForm.controls["step_0"].get("languages") as FormArray
 	}
 
 	onLanguageChange(event: Event) {
@@ -158,15 +159,6 @@ export class HelperAddFormComponent implements OnInit {
 		console.log(e)
 		this.step = e.selectedIndex
 
-	}
-
-	focusFirstInvalidControl() {
-			// Query all elements inside your form that have the Angular invalid class and tabindex
-		const firstInvalidControl: HTMLElement | null = document.querySelector('form .ng-invalid');
-
-		if (firstInvalidControl) {
-			firstInvalidControl.focus();
-		}
 	}
 
 }
