@@ -3,11 +3,12 @@ import { NotImplementedComponent } from './not-implemented/not-implemented.compo
 import { MainpanelComponent } from './mainpanel/mainpanel.component';
 import { HelperAddFormComponent } from './helper-add-form/helper-add-form.component';
 import { HelperDetailedViewComponent } from './helper-detailed-view/helper-detailed-view.component';
+import { HelperOverviewComponent } from './helper-overview/helper-overview.component';
 
 export const routes: Routes = [
 	{path: "dashboard/staff-management/helpers", component: MainpanelComponent, children: [
 		{path: "add-helper", component: HelperAddFormComponent},
-		{path: "", component: HelperDetailedViewComponent}
+		{path: "", component: HelperOverviewComponent}
 	]},
 	// {path: "dashboard/staff-management/helpers/add-helepr", component: HelperAddFormComponent},
 	{path: "not-implemented", component: NotImplementedComponent},
