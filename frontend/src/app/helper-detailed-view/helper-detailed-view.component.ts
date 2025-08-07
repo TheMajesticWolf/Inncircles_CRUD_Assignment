@@ -1,11 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Helper, Gender, VehicleType, DocumentType, TypeOfService } from '../interfaces/helper.interface';
 import { DatePipe } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
 	selector: 'app-helper-detailed-view',
 	standalone: true,
-	imports: [DatePipe],
+	imports: [DatePipe, RouterModule],
 	templateUrl: './helper-detailed-view.component.html',
 	styleUrl: './helper-detailed-view.component.css'
 })
