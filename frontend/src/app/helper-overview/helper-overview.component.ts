@@ -328,4 +328,19 @@ export class HelperOverviewComponent {
 		this.sortHelpers()
 		console.log(this.filteredHelpers)
 	}
+
+	downloadHelpers() {
+		const json = JSON.stringify(this.helpers, null, 4)
+		const blob = new Blob([json], { type: "application/json" });
+		const url = URL.createObjectURL(blob)
+
+		const a = document.createElement("a")
+		a.href = url;
+		a.download = "helpers.json"
+		a.style.display = "none"
+		document.body.appendChild(a)
+		a.click();
+		document.body.removeChild(a)
+		URL.revokeObjectURL(url)
+	}
 }
