@@ -4,6 +4,7 @@ import { HelperDetailedViewComponent } from '../helper-detailed-view/helper-deta
 import { Gender, Helper, TypeOfService, VehicleType, DocumentType } from '../interfaces/helper.interface';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { HelperService } from '../services/helper.service';
 
 
 @Component({
@@ -21,10 +22,10 @@ export class HelperOverviewComponent {
 
 	sortBy = "name"
 	searchText = ""
-
+	isAscending = true
 	filteredHelpers: Helper[] = []
 
-	constructor() {
+	constructor(private helperService: HelperService) {
 
 	}
 
@@ -93,7 +94,7 @@ export class HelperOverviewComponent {
 		else if(this.sortBy === "employeeId") {
 			this.filteredHelpers = [...this.filteredHelpers].sort((a, b) =>   (a.empCode ?? '').localeCompare(b.empCode ?? '', undefined, { sensitivity: 'base' }));
 		}
-
+		this.selectedHelper = this.filteredHelpers[0]
 		console.log(this.helpers)
 	}
 
@@ -126,5 +127,11 @@ export class HelperOverviewComponent {
 		a.click();
 		document.body.removeChild(a)
 		URL.revokeObjectURL(url)
+	}
+
+	reverseList() {
+		this.filteredHelpers = [...this.filteredHelpers].reverse()
+		this.selectedHelper = this.filteredHelpers[0]
+		this.isAscending = !this.isAscending
 	}
 }

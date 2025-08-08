@@ -49,6 +49,8 @@
 	overflow-y: auto;
 	scroll-behavior: smooth;
 	scrollbar-gutter: stable both-sides;
+	border: 2px solid grey;
+	margin: 10px;
 }
 
 .helper-detailed-box {
@@ -59,6 +61,8 @@
 	overflow-y: auto;
 	scroll-behavior: smooth;
 	scrollbar-gutter: stable both-sides;
+	border: 2px solid grey;
+	margin: 10px;
 }
 
 .scroll-box {
