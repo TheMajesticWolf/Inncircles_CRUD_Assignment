@@ -2,13 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, FormControl, FormGroupName, FormGroup, Validators, FormArray } from '@angular/forms';
 import { Helper, DocumentType, Gender, KYCDetails, TypeOfService, VehicleType } from '../interfaces/helper.interface';
 import { JsonPipe } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatStepperModule} from '@angular/material/stepper';
 import {MatButtonModule} from '@angular/material/button';
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
+import { HelperService } from '../services/helper.service';
+import { APIResponse } from '../interfaces/apiResponse.interface';
 @Component({
 	selector: 'app-helper-edit-form',
 	standalone: true,
@@ -22,7 +24,7 @@ export class HelperEditFormComponent implements OnInit {
 
 	isLinear = false
 
-	constructor(private formBuilder: FormBuilder, private route: ActivatedRoute) {
+	constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, private helperService: HelperService, private router: Router) {
 
 	}
 
@@ -35,7 +37,10 @@ export class HelperEditFormComponent implements OnInit {
 
 	helperId: string = ""
 
+	editedHelper!: Helper;
+
 	ngOnInit(): void {
+		console.log(`In ngOnInit() inside helper-edit-form`)
 
 		this.helperId = this.route.snapshot.paramMap.get("_id")!
 		
@@ -64,6 +69,27 @@ export class HelperEditFormComponent implements OnInit {
 				additionalDocs:			[""]
 			})
 
+		})
+
+		this.helperService.getHelperById(this.route.snapshot.paramMap.get("_id")||"").subscribe({
+			next: (response: APIResponse<Helper>) => {
+				let h = response.data
+				console.log(`HERE IN ngOnInit:`)
+				console.log(h)
+				this.editedHelper = h
+				this.helperEditForm.patchValue({
+					step_0: h,
+					step_1: {}
+				})
+
+				for(let language of h.languages) {
+					// this.languages.push(language)
+					this.languages.push(new FormControl(language));
+				}
+			},
+			error: (err) => {
+				console.error(`Error occured at GET /helpers/${this.helperId} in component: ${(err as Error).message}`)
+			}
 		})
 
 	}
@@ -103,8 +129,27 @@ export class HelperEditFormComponent implements OnInit {
 		// console.log(this.helperEditForm.controls["languages"] as FormArray)
 		alert(JSON.stringify(this.helperEditForm.value))
 
-		this.helperEditForm.reset()
+		// this.helperEditForm.reset()
+		this.helperService.updateHelper(this.helperId, this.helperEditForm.value).subscribe({
 
+			next: (response: APIResponse<Helper>) => {
+				if(response.success) {
+					alert("User updated succesfully")
+					this.router.navigate(["/dashboard", "staff-management", "helpers"])
+				}
+				else {
+					alert("Failed to update user")
+				}
+			},
+
+			error: (err) => {
+				
+				alert("Error occured during update")
+				
+				console.error(`Error occured at PUT /helpers/${this.helperId} in component: ${(err as Error).message}`)
+			}
+
+		})
 
 	}
 
@@ -135,9 +180,12 @@ export class HelperEditFormComponent implements OnInit {
 		// console.log(element.files?.item(0))
 
 		this.helperEditForm.patchValue({
-			kycDetails: {
-				...this.helperEditForm.value.kycDetails,
-				document: element.files?.item(0)?.name
+			step_0: {
+				kycDetails: {
+					...this.helperEditForm.value.kycDetails,
+					document: element.files?.item(0)?.name,
+					documentType: this.helperEditForm.value.step_0.kycDetails.documentType
+				}
 			}
 		})
 	}

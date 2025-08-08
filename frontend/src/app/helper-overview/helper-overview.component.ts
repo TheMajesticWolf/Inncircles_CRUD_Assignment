@@ -59,15 +59,18 @@ export class HelperOverviewComponent {
 			temp.push(helper)
 		}
 		
+		this.helperService.helpers$.subscribe((data) => {
+			this.helpers = data
+			this.filteredHelpers = this.helpers
+			
+			this.sortHelpers()
+			console.log("HERE 6868")
+			this.selectedHelper = this.filteredHelpers[0]
+		})
 
 
 
 
-		this.helpers = temp
-		this.filteredHelpers = this.helpers
-		
-		this.sortHelpers()
-		this.selectedHelper = this.filteredHelpers[0]
 
 	}
 

@@ -1,0 +1,116 @@
+import type { Request, Response } from "express"
+import HelperModel from "../models/Helper.model.js"
+import type { Helper } from "../interfaces/helper.interface.js"
+
+
+export let testAPI = (req: Request, res: Response) => {
+	res.send("HEewwfwllo world")
+}
+
+export let getHelpers = async (req: Request, res: Response) => {
+	
+	try {
+		
+		let data = await HelperModel.find({})
+		res.status(200).json({success: true, data})
+		
+	}
+
+	catch(err) {
+		res.status(500).json({success: false, error: (err as Error).message})
+	}
+
+	
+}
+
+export let addHelper = async (req: Request, res: Response) => {
+
+	let userData: Helper = req.body;
+
+	let helper: Helper = userData as Helper
+
+	try {
+		
+		let data = await new HelperModel(helper).save()
+		res.status(201).json({success: true, data})
+		
+	}
+	
+	catch(err) {
+		res.status(500).json({success: false, error: (err as Error).message})
+	}
+	
+}
+
+export let getHelperById = async (req: Request, res: Response) => {
+	
+	let _id = req.params["_id"]
+	
+	try {
+		
+		let data = await HelperModel.findById(_id, {}, {})
+
+		if(data) {
+			return res.status(200).json({success: true, data})
+		}
+		
+		res.status(404).json({success: true, error: "Helper does not exist"})
+		
+	}
+	
+	catch(err) {
+		res.status(500).json({success: false, error: (err as Error).message})
+	}
+	
+	
+	
+}
+
+
+export let deleteHelperById = async (req: Request, res: Response) => {
+	
+	let _id = req.params["_id"]
+	
+	try {
+		
+		let data = await HelperModel.findByIdAndDelete(_id, {})
+		
+		if(data) {
+			return res.status(200).json({success: true, data})
+		}
+		res.status(404).json({success: true, error: "Helper does not exist for deletion"})
+		
+	}
+	
+	catch(err) {
+		res.status(500).json({success: false, error: (err as Error).message})
+	}
+	
+	
+	
+}
+
+
+export let updateHelperById = async (req: Request, res: Response) => {
+
+	// throw new Error("This is a thrown error for testing")
+	
+	let _id = req.params["_id"]
+	
+	try {
+		
+		let data = await HelperModel.findByIdAndUpdate(_id, (req.body as Helper), {new: true})
+		
+		if(data) {
+			return res.status(200).json({success: true, data})
+		}
+		res.status(404).json({success: true, error: "Helper does not exist for updation"})
+		
+	}
+	
+	catch(err) {
+		res.status(500).json({success: false, error: (err as Error).message})
+	}
+	
+
+}

@@ -2,13 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, FormControl, FormGroupName, FormGroup, Validators, FormArray } from '@angular/forms';
 import { Helper, DocumentType, Gender, KYCDetails, TypeOfService, VehicleType } from '../interfaces/helper.interface';
 import { JsonPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import {MatInputModule} from '@angular/material/input';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatStepperModule} from '@angular/material/stepper';
 import {MatButtonModule} from '@angular/material/button';
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
+import { HelperService } from '../services/helper.service';
+import { APIResponse } from '../interfaces/apiResponse.interface';
 @Component({
 	selector: 'app-helper-add-form',
 	standalone: true,
@@ -22,7 +24,7 @@ export class HelperAddFormComponent implements OnInit {
 
 	isLinear = false
 
-	constructor(private formBuilder: FormBuilder) {
+	constructor(private formBuilder: FormBuilder, private helperService: HelperService, private router: Router) {
 
 	}
 
@@ -99,8 +101,23 @@ export class HelperAddFormComponent implements OnInit {
 		// console.log(this.helperAddForm.controls["languages"] as FormArray)
 		alert(JSON.stringify(this.helperAddForm.value))
 
-		this.helperAddForm.reset()
+		this.helperService.addHelper(this.helperAddForm.value).subscribe({
+			next: (response: APIResponse<Helper>) => {
+				console.log(`Added new helper: ${JSON.stringify(response.data, null, 4)}`)
 
+				if(response.success) {
+					alert("User added successfully")
+					this.router.navigate(["/dashboard", "staff-management", "helpers"])
+				}
+
+			},
+
+			error: (err) => {
+				console.log(`Error adding helper: ${(err as Error).message}`)
+			}
+		})
+
+		// this.helperAddForm.reset()
 
 	}
 
@@ -115,12 +132,15 @@ export class HelperAddFormComponent implements OnInit {
 	
 	onKYCFilePick(event: Event) {
 		let element = event.target as HTMLInputElement
-		// console.log(element.files?.item(0))
+		console.log(element.files?.item(0))
 
 		this.helperAddForm.patchValue({
-			kycDetails: {
-				...this.helperAddForm.value.kycDetails,
-				document: element.files?.item(0)?.name
+			step_0: {
+				kycDetails: {
+					...this.helperAddForm.value.kycDetails,
+					document: element.files?.item(0)?.name,
+					documentType: this.helperAddForm.value.step_0.kycDetails.documentType
+				}
 			}
 		})
 	}

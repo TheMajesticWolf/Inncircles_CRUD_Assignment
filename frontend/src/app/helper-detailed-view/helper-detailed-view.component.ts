@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Helper, Gender, VehicleType, DocumentType, TypeOfService } from '../interfaces/helper.interface';
 import { DatePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { HelperService } from '../services/helper.service';
 
 @Component({
 	selector: 'app-helper-detailed-view',
@@ -35,12 +36,26 @@ export class HelperDetailedViewComponent implements OnInit {
 
 	@Input({required: true}) helper!: Helper
 
-	constructor() {
+	constructor(private helperService: HelperService) {
 		// this.helper.createdAt = this.helper.createdAt || new Date().toLocaleString()
 	}
 
 	ngOnInit(): void {
 		
+	}
+
+	handleDelete(_id: string) {
+		console.log(`Delete called for mongo id: ${_id}`)
+		this.helperService.deleteHelperById(_id).subscribe({
+			next: (data) => {
+				console.log(`Inside delete subscribe next: ${JSON.stringify(data, null, 4)}`)
+			},
+			
+			error: (err) => {
+				console.log(`Inside delete subscribe error: ${(err as Error).message}`)
+
+			}
+		})
 	}
 
 }
