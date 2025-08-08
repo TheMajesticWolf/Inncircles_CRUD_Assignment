@@ -32,7 +32,7 @@ export interface KYCDetails {
 
 export interface Helper {
 
-	_id?: string
+	_id: string
 	createdAt?: string
 	updatedAt?: string
 
