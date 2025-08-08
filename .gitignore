@@ -44,6 +44,11 @@ frontend/Thumbs.db
 
 notes.txt
 
+backend/node_modules
+backend/.env
+backend/test.py
+backend/uploads
+backend/dist
 
 # # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
