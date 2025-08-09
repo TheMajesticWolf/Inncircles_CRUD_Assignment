@@ -15,6 +15,14 @@
 	/* border: 1px solid orangered; */
 }
 
+html {
+	font-size: 14px;
+}
+
+body {
+	font-size: 1rem;
+}
+
 button {
 	cursor: pointer;
 }
