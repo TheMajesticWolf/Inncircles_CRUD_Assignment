@@ -38,10 +38,15 @@
 				<div class="step-component" formGroupName="step_0">
 
 					<div class="row hidden-file-input">
-						<input type="file" #photoInput (change)="onImageFilePick($event)">
-						<div id="upload-photo-button-proxy" (click)="photoInput.click()">
+						<input type="file" #photoInput accept="image/*" (change)="onImageFilePick($event)">
+						<div id="upload-photo-button-proxy" (click)="photoInput.click()"
+						    [style]="{'background-image': helperEditForm.value.step_0.photoUrl.length !== 0 ? 'url(http://localhost:6969' + helperEditForm.value.step_0.photoUrl + ')' : 'none'}">
 							<!-- <span class="material-icons md-48">face</span> -->
-							<span class="material-icons md-48">cloud_upload</span>
+							@if(helperEditForm.value.step_0.photoUrl.length != 0) {
+							}
+							@else {
+								<span class="material-icons md-48">cloud_upload</span>
+							}					
 						</div>
 					</div>
 
@@ -139,6 +144,13 @@
 						<div class="row">
 							<h6 class="label-title">Vehicle Number*</h6>
 							<input type="text" placeholder="Vehicle Number" formControlName="vehicleNumber">
+							@if(helperEditForm.get('step_0.vehicleNumber')?.touched && helperEditForm.get('step_0.vehicleNumber')?.invalid) {	
+								<div class="error-box">
+									@if(helperEditForm.get('step_0.vehicleNumber')?.hasError('required')) {
+										<p>Vehicle number is required</p>
+									}
+								</div>
+							}
 						</div>
 					}
 
@@ -147,7 +159,7 @@
 							<h5>KYC Upload*</h5>
 							<input type="file" #kycInput (change)="onKYCFilePick($event)">
 							<div id="upload-kyc-square-box" (click)="kycInput.click()">
-								+
+								<p style="font-size: 10px; text-align: center;">{{helperEditForm.value.step_0.kycDetails.document}}</p>
 							</div>
 							<!-- @if(helperEditForm.get('step_0.kycDetails.document')?.touched && helperEditForm.get('step_0.kycDetails.document')?.invalid) {	
 								<div class="error-box">

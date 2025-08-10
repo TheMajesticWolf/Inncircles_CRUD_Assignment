@@ -10,8 +10,8 @@ import { APIResponse } from '../interfaces/apiResponse.interface';
 })
 export class HelperService {
 
-	// BACKEND = "http://localhost:6969/api/db"
-	BACKEND = "http://10.38.45.58:6969/api/db"
+	BACKEND = "http://localhost:6969/api/db"
+	// BACKEND = "http://10.38.45.58:6969/api/db"
 
 	helpersSubject = new BehaviorSubject<Helper[]>([])
 	helpers$ = this.helpersSubject.asObservable()
@@ -93,6 +93,11 @@ export class HelperService {
 		}
 	}
 
+	uploadProfilePic(formData: FormData) {
+
+		return this.http.post<APIResponse<string>>(`${this.BACKEND}/upload-profile-pic`, formData)
+
+	}
 }
 
 

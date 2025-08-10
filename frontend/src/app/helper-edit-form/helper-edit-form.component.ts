@@ -92,6 +92,8 @@ export class HelperEditFormComponent implements OnInit {
 			}
 		})
 
+		this.setVehicleRequired()
+
 	}
 
 	next() {
@@ -100,7 +102,7 @@ export class HelperEditFormComponent implements OnInit {
 	}
 
 	prev() {
-		if(this.step - 1 >= 1) { this.step-- }
+		if(this.step - 1 >= 0) { this.step-- }
 	}
 
 	onSubmit() {
@@ -153,6 +155,24 @@ export class HelperEditFormComponent implements OnInit {
 
 	}
 
+
+	setVehicleRequired() {
+		const step0Group = this.helperEditForm.get('step_0') as FormGroup
+	
+		step0Group.get('vehicleType')?.valueChanges.subscribe((vehicleType: VehicleType) => {
+		const vehicleNumberControl = step0Group.get('vehicleNumber')
+	
+		if (vehicleType !== VehicleType.None) {
+			vehicleNumberControl?.setValidators(Validators.required)
+		} else {
+			vehicleNumberControl?.clearValidators()
+		}
+	
+		vehicleNumberControl?.updateValueAndValidity()
+		})
+
+	}
+
 	onImageFilePick(event: Event) {
 		let element = event.target as HTMLInputElement
 		// console.log(element.files?.item(0))
@@ -160,18 +180,44 @@ export class HelperEditFormComponent implements OnInit {
 		this.helperEditForm.patchValue({
 			photoUrl: element.files?.item(0)?.name
 		})
+
+				
+		let formData = new FormData()
+		const file = element.files?.item(0);
+		if(file) {
+			formData.append("profilePic", file)
+		}
+		console.log(formData.get("profilePic"))
+
+		this.helperService.uploadProfilePic(formData).subscribe({
+			next: (response) => {
+				console.log(response)
+				this.helperEditForm.patchValue({
+					step_0: {
+						photoUrl: response.data
+					}
+				})
+			},
+
+			error: (err) => {
+				console.log(`Failed to upload profile photo: ${(err as Error).message}`)
+			}
+		})
+
 	}
 	
 	onKYCFilePick(event: Event) {
 		let element = event.target as HTMLInputElement
-		// console.log(element.files?.item(0))
-
-		this.helperEditForm.patchValue({
-			kycDetails: {
-				...this.helperEditForm.value.kycDetails,
-				document: element.files?.item(0)?.name
-			}
-		})
+		console.log(element.files?.item(0))
+		const file = element.files?.item(0);
+		const kycGroup = this.helperEditForm.get('step_0.kycDetails') as FormGroup;
+		if (file) {
+			kycGroup.patchValue({
+			document: file.name
+			})
+			kycGroup.get('document')?.markAsTouched();
+			kycGroup.get('document')?.updateValueAndValidity();
+		}
 	}
 
 

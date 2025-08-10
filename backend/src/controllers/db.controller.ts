@@ -1,7 +1,21 @@
 import type { Request, Response } from "express"
 import HelperModel from "../models/Helper.model.js"
 import type { Helper } from "../interfaces/helper.interface.js"
+import multer from 'multer'
+import path from "path"
 
+const storage = multer.diskStorage({
+	destination: (req, file, cb) => {
+		cb(null, './uploads/profile-pics');
+	},
+	filename: (req, file, cb) => {
+		cb(null, Date.now() + path.extname(file.originalname));
+	},
+});
+
+const upload = multer({
+	storage: storage,
+})
 
 export let testAPI = (req: Request, res: Response) => {
 	res.send("HEewwfwllo world")
@@ -114,3 +128,16 @@ export let updateHelperById = async (req: Request, res: Response) => {
 	
 
 }
+
+export let uploadProfilePic = async (req: Request, res: Response) => {
+
+	let file = req.file
+	
+	console.log(req)
+	if(file) {
+		res.status(200).json({success: true, data: `/uploads/profile-pics/${file.filename}`})
+	}
+
+}
+
+export let uploadProfilePicMiddleware = upload.single('profilePic');

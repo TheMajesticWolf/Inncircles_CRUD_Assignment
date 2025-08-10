@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, FormControl, FormGroupName, FormGroup, Validators, FormArray } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, FormControl, FormGroupName, FormGroup, Validators, FormArray, ValidatorFn, ValidationErrors, AbstractControl } from '@angular/forms';
 import { Helper, DocumentType, Gender, KYCDetails, TypeOfService, VehicleType } from '../interfaces/helper.interface';
 import { JsonPipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -41,11 +41,11 @@ export class HelperAddFormComponent implements OnInit {
 
 			step_0: this.formBuilder.group({
 				
-				photoUrl:				[""],
+				photoUrl:				["", Validators.required],
 				typeOfService:			[TypeOfService.Driver],
 				organisationName:		["", Validators.required],
 				fullName:				["", Validators.required],
-				languages:				this.formBuilder.array([]),
+				languages:				this.formBuilder.array([], this.minSelectedLanguages(1)),
 				gender:					[Gender.Male],
 				phone:					["", Validators.required],
 				email:					[""],
@@ -53,7 +53,7 @@ export class HelperAddFormComponent implements OnInit {
 				vehicleNumber:			[""],
 				kycDetails:				this.formBuilder.group({
 					documentType:		[DocumentType.Aadhaar],
-					document:			[""]
+					document:			["", Validators.required]
 				}),
 
 			}),
@@ -64,7 +64,34 @@ export class HelperAddFormComponent implements OnInit {
 
 		})
 
+		this.setVehicleRequired()
+
 	}
+
+	minSelectedLanguages(min: number): ValidatorFn {
+		return (control: AbstractControl): ValidationErrors | null => {
+			const formArray = control as FormArray;
+			return formArray && formArray.length >= min ? null : { minLanguages: true };
+		}
+	}
+
+	setVehicleRequired() {
+		const step0Group = this.helperAddForm.get('step_0') as FormGroup
+	
+		step0Group.get('vehicleType')?.valueChanges.subscribe((vehicleType: VehicleType) => {
+		const vehicleNumberControl = step0Group.get('vehicleNumber')
+	
+		if (vehicleType !== VehicleType.None) {
+			vehicleNumberControl?.setValidators(Validators.required)
+		} else {
+			vehicleNumberControl?.clearValidators()
+		}
+	
+		vehicleNumberControl?.updateValueAndValidity()
+		})
+
+	}
+
 
 	next() {
 		if(this.step + 1 < 3) { this.step++ }
@@ -93,6 +120,7 @@ export class HelperAddFormComponent implements OnInit {
 
 		if (step0.invalid || step1.invalid) {
 			alert("Fill correct information");
+			this.languages.clear()
 			return;
 		}
 
@@ -117,7 +145,6 @@ export class HelperAddFormComponent implements OnInit {
 			}
 		})
 
-		// this.helperAddForm.reset()
 
 	}
 
@@ -128,21 +155,43 @@ export class HelperAddFormComponent implements OnInit {
 		this.helperAddForm.patchValue({
 			photoUrl: element.files?.item(0)?.name
 		})
+		
+		let formData = new FormData()
+		const file = element.files?.item(0);
+		if(file) {
+			formData.append("profilePic", file)
+		}
+		console.log(formData.get("profilePic"))
+
+		this.helperService.uploadProfilePic(formData).subscribe({
+			next: (response) => {
+				console.log(response)
+				this.helperAddForm.patchValue({
+					step_0: {
+						photoUrl: response.data
+					}
+				})
+			},
+
+			error: (err) => {
+				console.log(`Failed to upload profile photo: ${(err as Error).message}`)
+			}
+		})
+
 	}
 	
 	onKYCFilePick(event: Event) {
 		let element = event.target as HTMLInputElement
 		console.log(element.files?.item(0))
-
-		this.helperAddForm.patchValue({
-			step_0: {
-				kycDetails: {
-					...this.helperAddForm.value.kycDetails,
-					document: element.files?.item(0)?.name,
-					documentType: this.helperAddForm.value.step_0.kycDetails.documentType
-				}
-			}
-		})
+		const file = element.files?.item(0);
+		const kycGroup = this.helperAddForm.get('step_0.kycDetails') as FormGroup;
+		if (file) {
+			kycGroup.patchValue({
+			document: file.name
+			})
+			kycGroup.get('document')?.markAsTouched();
+			kycGroup.get('document')?.updateValueAndValidity();
+		}
 	}
 
 

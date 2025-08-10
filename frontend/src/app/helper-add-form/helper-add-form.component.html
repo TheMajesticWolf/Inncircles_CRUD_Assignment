@@ -42,11 +42,23 @@
 				<div class="step-component" formGroupName="step_0">
 
 					<div class="row hidden-file-input">
-						<input type="file" #photoInput (change)="onImageFilePick($event)">
-						<div id="upload-photo-button-proxy" (click)="photoInput.click()">
+						<input type="file" #photoInput accept="image/*" (change)="onImageFilePick($event)">
+						<div id="upload-photo-button-proxy" (click)="photoInput.click()"
+						    [style]="{'background-image': helperAddForm.value.step_0.photoUrl.length !== 0 ? 'url(http://localhost:6969' + helperAddForm.value.step_0.photoUrl + ')' : 'none'}">
 							<!-- <span class="material-icons md-48">face</span> -->
-							<span class="material-icons md-48">cloud_upload</span>
+							@if(helperAddForm.value.step_0.photoUrl.length != 0) {
+							}
+							@else {
+								<span class="material-icons md-48">cloud_upload</span>
+							}
 						</div>
+						@if(helperAddForm.get('step_0.photoUrl')?.touched && helperAddForm.get('step_0.photoUrl')?.invalid) {	
+							<div class="error-box">
+								@if(helperAddForm.get('step_0.photoUrl')?.hasError('required')) {
+									<p>Photo needs to be uploaded</p>
+								}
+							</div>
+						}						
 					</div>
 
 					<div class="row">
@@ -93,6 +105,12 @@
 							<option>Hindi</option>
 							<option>Telugu</option>
 						</select>
+						@if(helperAddForm.get('step_0.languages')?.touched&& helperAddForm.get('step_0.languages')?.hasError('minLanguages')) {
+							<div class="error-box">
+								<p>Minimum one language is required</p>
+							</div>
+						}
+						<p>{{helperAddForm.get('step_0.languages')?.value}}</p>
 					</div>
 
 					<div class="row row-horizontal">
@@ -143,6 +161,13 @@
 						<div class="row">
 							<h6 class="label-title">Vehicle Number*</h6>
 							<input type="text" placeholder="Vehicle Number" formControlName="vehicleNumber">
+							@if(helperAddForm.get('step_0.vehicleNumber')?.touched && helperAddForm.get('step_0.vehicleNumber')?.invalid) {	
+								<div class="error-box">
+									@if(helperAddForm.get('step_0.vehicleNumber')?.hasError('required')) {
+										<p>Vehicle number is required</p>
+									}
+								</div>
+							}							
 						</div>
 					}
 
@@ -151,15 +176,21 @@
 							<h5>KYC Upload*</h5>
 							<input type="file" #kycInput (change)="onKYCFilePick($event)">
 							<div id="upload-kyc-square-box" (click)="kycInput.click()">
-								+
+								@if(helperAddForm.get('step_0.kycDetails')?.touched && helperAddForm.get('step_0.kycDetails')?.valid) {	
+									<p style="font-size: 10px; text-align: center;">{{helperAddForm.value.step_0.kycDetails.document}}</p>
+								}
+								@else {
+									+
+								}
 							</div>
-							<!-- @if(helperAddForm.get('step_0.kycDetails.document')?.touched && helperAddForm.get('step_0.kycDetails.document')?.invalid) {	
+							@if(helperAddForm.get('step_0.kycDetails')?.touched && helperAddForm.get('step_0.kycDetails')?.invalid) {	
 								<div class="error-box">
 									@if(helperAddForm.get('step_0.kycDetails.document')?.hasError('required')) {
 										<p>KYC Document is rquired.</p>
 									}
 								</div>
-							} -->
+							}
+
 						<!-- </div> -->
 
 					</div>
