@@ -32,7 +32,7 @@
 
 	<div class="helper-add-form-box">
 
-		<form [formGroup]="helperEditForm">
+		<form [formGroup]="helperEditForm" (change)="updateHelper()">
 
 			@if(step == 0) {
 				<div class="step-component" formGroupName="step_0">
