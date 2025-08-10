@@ -31,9 +31,9 @@
 
 .photo-box img {
   border-radius: 50%;
-  border: 2px solid black; /* optional border */
-  object-fit: cover; /* ensures image fills the shape */
-  padding: 5px;
+  border: 1px solid black; 
+  object-fit: cover;
+  padding: 3px;
 }
 
 

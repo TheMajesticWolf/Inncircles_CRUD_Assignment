@@ -57,4 +57,10 @@ h5 {
 	font-size: 1.125rem;
 }
 
-
+.photo-box img {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	border-radius: 1000px;
+	margin-right: 10px;
+}
