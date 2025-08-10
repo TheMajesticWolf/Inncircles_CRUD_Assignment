@@ -13,10 +13,11 @@ import { HelperService } from '../services/helper.service';
 import { APIResponse } from '../interfaces/apiResponse.interface';
 import { APP_CONFIG, AppConfig } from '../services/config-service.service';
 import { appConfig } from '../app.config';
+import { HelperFormSummaryComponent } from '../helper-form-summary/helper-form-summary.component';
 @Component({
 	selector: 'app-helper-edit-form',
 	standalone: true,
-	imports: [ReactiveFormsModule, JsonPipe, RouterLink, MatInputModule, MatFormFieldModule, MatStepperModule, MatButtonModule],
+	imports: [ReactiveFormsModule, JsonPipe, RouterLink, MatInputModule, MatFormFieldModule, MatStepperModule, MatButtonModule, HelperFormSummaryComponent],
 	templateUrl: './helper-edit-form.component.html',
 	styleUrl: './helper-edit-form.component.css'
 })
@@ -36,6 +37,8 @@ export class HelperEditFormComponent implements OnInit {
 	vehicleType = VehicleType
 	gender = Gender
 	documentType = DocumentType
+
+	helper!: Partial<Helper>
 
 	step = 0
 
@@ -90,6 +93,8 @@ export class HelperEditFormComponent implements OnInit {
 					// this.languages.push(language)
 					this.languages.push(new FormControl(language));
 				}
+
+				this.helper = this.helperService.transformFormData(this.helperEditForm.value)
 			},
 			error: (err) => {
 				console.error(`Error occured at GET /helpers/${this.helperId} in component: ${(err as Error).message}`)
@@ -98,6 +103,10 @@ export class HelperEditFormComponent implements OnInit {
 
 		this.setVehicleRequired()
 
+	}
+
+	updateHelper() {
+		this.helper = this.helperService.transformFormData(this.helperEditForm.value)
 	}
 
 	next() {

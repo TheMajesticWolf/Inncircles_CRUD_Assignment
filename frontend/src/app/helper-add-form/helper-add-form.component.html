@@ -36,7 +36,7 @@
 
 	<div class="helper-add-form-box">
 
-		<form [formGroup]="helperAddForm">
+		<form [formGroup]="helperAddForm" (change)="updateHelper()">
 
 			@if(step == 0) {
 				<div class="step-component" formGroupName="step_0">
@@ -214,7 +214,8 @@
 			@else if(step == 2) {
 				<div [class]="step == 2 ? 'last-page' : ''" formGroupName="step_1">
 					<h5>Confirm and Submit</h5>
-					<p>{{helperAddForm.value | json}}</p>
+					<!-- <p>{{helperAddForm.value | json}}</p> -->
+						<app-helper-form-summary [helper]="helper"></app-helper-form-summary>
 					<!-- <button type="button" (click)="onSubmit()">Submit</button> -->
 				</div>
 			}

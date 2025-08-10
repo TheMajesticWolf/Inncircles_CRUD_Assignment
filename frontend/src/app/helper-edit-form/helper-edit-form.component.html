@@ -179,7 +179,7 @@
 			@else if(step == 1) {
 				<div [class]="step == 1 ? 'last-page' : ''" formGroupName="step_1">
 					<h5>Confirm and Submit</h5>
-					<p>{{helperEditForm.value | json}}</p>
+					<app-helper-form-summary [helper]="helper"></app-helper-form-summary>
 					<!-- <button type="button" (click)="onSubmit()">Submit</button> -->
 				</div>
 			}

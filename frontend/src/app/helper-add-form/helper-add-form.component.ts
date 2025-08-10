@@ -12,10 +12,11 @@ import { StepperSelectionEvent } from '@angular/cdk/stepper';
 import { HelperService } from '../services/helper.service';
 import { APIResponse } from '../interfaces/apiResponse.interface';
 import { APP_CONFIG, AppConfig } from '../services/config-service.service';
+import { HelperFormSummaryComponent } from '../helper-form-summary/helper-form-summary.component';
 @Component({
 	selector: 'app-helper-add-form',
 	standalone: true,
-	imports: [ReactiveFormsModule, JsonPipe, RouterLink, MatInputModule, MatFormFieldModule, MatStepperModule, MatButtonModule],
+	imports: [ReactiveFormsModule, JsonPipe, RouterLink, MatInputModule, MatFormFieldModule, MatStepperModule, MatButtonModule, HelperFormSummaryComponent],
 	templateUrl: './helper-add-form.component.html',
 	styleUrl: './helper-add-form.component.css'
 })
@@ -35,6 +36,8 @@ export class HelperAddFormComponent implements OnInit {
 	vehicleType = VehicleType
 	gender = Gender
 	documentType = DocumentType
+	
+	helper!: Partial<Helper>
 
 	step = 0
 
@@ -93,6 +96,10 @@ export class HelperAddFormComponent implements OnInit {
 		vehicleNumberControl?.updateValueAndValidity()
 		})
 
+	}
+
+	updateHelper() {
+		this.helper = this.helperService.transformFormData(this.helperAddForm.value)
 	}
 
 
