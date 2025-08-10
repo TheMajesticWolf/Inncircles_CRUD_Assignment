@@ -44,7 +44,7 @@
 					<div class="row hidden-file-input">
 						<input type="file" #photoInput accept="image/*" (change)="onImageFilePick($event)">
 						<div id="upload-photo-button-proxy" (click)="photoInput.click()"
-						    [style]="{'background-image': helperAddForm.value.step_0.photoUrl.length !== 0 ? 'url(http://localhost:6969' + helperAddForm.value.step_0.photoUrl + ')' : 'none'}">
+						    [style]="{'background-image': helperAddForm.value.step_0.photoUrl.length !== 0 ? 'url(' + BACKEND + helperAddForm.value.step_0.photoUrl + ')' : 'none'}">
 							<!-- <span class="material-icons md-48">face</span> -->
 							@if(helperAddForm.value.step_0.photoUrl.length != 0) {
 							}

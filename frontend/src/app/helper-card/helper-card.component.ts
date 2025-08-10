@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { Helper } from '../interfaces/helper.interface';
+import { APP_CONFIG, AppConfig } from '../services/config-service.service';
 
 @Component({
 	selector: 'app-helper-card',
@@ -18,9 +19,11 @@ export class HelperCardComponent implements OnInit {
 		this.helperSelectEmit.emit(this.helper)
 	}
 
-	constructor() {
+	constructor(@Inject(APP_CONFIG) private appConfig: AppConfig) {
 
 	}
+
+	BACKEND = `${this.appConfig.backendUrl}:${this.appConfig.port}`
 
 	ngOnInit(): void {
 		

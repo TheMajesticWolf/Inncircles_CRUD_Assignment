@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, FormControl, FormGroupName, FormGroup, Validators, FormArray } from '@angular/forms';
 import { Helper, DocumentType, Gender, KYCDetails, TypeOfService, VehicleType } from '../interfaces/helper.interface';
 import { JsonPipe } from '@angular/common';
@@ -11,6 +11,8 @@ import {MatButtonModule} from '@angular/material/button';
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
 import { HelperService } from '../services/helper.service';
 import { APIResponse } from '../interfaces/apiResponse.interface';
+import { APP_CONFIG, AppConfig } from '../services/config-service.service';
+import { appConfig } from '../app.config';
 @Component({
 	selector: 'app-helper-edit-form',
 	standalone: true,
@@ -24,9 +26,11 @@ export class HelperEditFormComponent implements OnInit {
 
 	isLinear = false
 
-	constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, private helperService: HelperService, private router: Router) {
+	constructor(private formBuilder: FormBuilder, private route: ActivatedRoute, private helperService: HelperService, private router: Router, @Inject(APP_CONFIG) private appConfig: AppConfig) {
 
 	}
+
+	BACKEND = `${this.appConfig.backendUrl}:${this.appConfig.port}`
 
 	typeOfService = TypeOfService
 	vehicleType = VehicleType

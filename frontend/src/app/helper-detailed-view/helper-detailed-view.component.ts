@@ -1,8 +1,9 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Inject, Input, OnInit } from '@angular/core';
 import { Helper, Gender, VehicleType, DocumentType, TypeOfService } from '../interfaces/helper.interface';
 import { DatePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HelperService } from '../services/helper.service';
+import { APP_CONFIG, AppConfig } from '../services/config-service.service';
 
 @Component({
 	selector: 'app-helper-detailed-view',
@@ -36,9 +37,11 @@ export class HelperDetailedViewComponent implements OnInit {
 
 	@Input({required: true}) helper!: Helper
 
-	constructor(private helperService: HelperService) {
+	constructor(private helperService: HelperService, @Inject(APP_CONFIG) private appConfig: AppConfig) {
 		// this.helper.createdAt = this.helper.createdAt || new Date().toLocaleString()
 	}
+
+	BACKEND = `${this.appConfig.backendUrl}:${this.appConfig.port}`
 
 	ngOnInit(): void {
 		

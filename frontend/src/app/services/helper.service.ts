@@ -1,8 +1,10 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, map, tap } from 'rxjs';
 import { Helper } from '../interfaces/helper.interface';
 import { APIResponse } from '../interfaces/apiResponse.interface';
+import { APP_CONFIG, AppConfig } from '../services/config-service.service';
+import { appConfig } from '../app.config';
 
 
 @Injectable({
@@ -10,15 +12,18 @@ import { APIResponse } from '../interfaces/apiResponse.interface';
 })
 export class HelperService {
 
-	BACKEND = "http://localhost:6969/api/db"
+	// BACKEND = "http://localhost:6969/api/db"
 	// BACKEND = "http://10.38.45.58:6969/api/db"
 
 	helpersSubject = new BehaviorSubject<Helper[]>([])
 	helpers$ = this.helpersSubject.asObservable()
 
-	constructor(private http: HttpClient) {
+	constructor(private http: HttpClient, @Inject(APP_CONFIG) private appConfig: AppConfig) {
 		this.getHelpers().subscribe()
 	}
+
+	BACKEND = `${this.appConfig.backendUrl}:${this.appConfig.port}/api/db`
+
 
 	getHelpers(): Observable<Helper[]> {
 		return this.http.get<APIResponse<Helper[]>>(`${this.BACKEND}/helpers`)
